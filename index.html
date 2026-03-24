@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generator de albume cu fotografii</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📷</div>
+      <div>
+        <h1>Generator de albume</h1>
+        <p class="muted">Creează albume, adaugă fotografii, descrieri și exportă.</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnNewAlbum" class="btn btn-ghost" type="button">Album nou</button>
+      <button id="btnExportHtml" class="btn btn-primary" type="button">Export HTML</button>
+      <button id="btnExportJson" class="btn btn-ghost" type="button">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Sidebar: albume -->
+    <aside class="panel">
+      <div class="panel-head">
+        <h2>Albume</h2>
+        <div class="search">
+          <input id="albumSearch" type="search" placeholder="Caută album..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="album-form">
+        <label class="field">
+          <span>Titlu album</span>
+          <input id="albumTitle" type="text" placeholder="Ex: Vacanță 2026" maxlength="60" />
+        </label>
+
+        <label class="field">
+          <span>Descriere</span>
+          <textarea id="albumDesc" rows="3" placeholder="Ex: Cele mai bune momente..." maxlength="250"></textarea>
+        </label>
+
+        <div class="row">
+          <button id="btnSaveAlbum" class="btn btn-primary" type="button">Salvează album</button>
+          <button id="btnDeleteAlbum" class="btn btn-danger" type="button">Șterge</button>
+        </div>
+      </div>
+
+      <div class="album-list" id="albumList" aria-label="Lista albume"></div>
+
+      <div class="panel-foot muted">
+        <small>Tip: Click pe un album ca să-l editezi.</small>
+      </div>
+    </aside>
+
+    <!-- Conținut: fotografii -->
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <div>
+          <h2 id="activeAlbumName">Niciun album selectat</h2>
+          <p id="activeAlbumMeta" class="muted">Creează un album și adaugă fotografii.</p>
+        </div>
+
+        <div class="tools">
+          <label class="btn btn-ghost file-btn">
+            <input id="fileInput" type="file" accept="image/*" multiple />
+            Adaugă fotografii
+          </label>
+          <button id="btnClearPhotos" class="btn btn-ghost" type="button">Șterge toate</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        <div class="hint-box">
+          <strong>Drag & drop</strong> pentru a rearanja pozele. Click pe o poză pentru detalii.
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="grid" id="photoGrid" aria-label="Fotografii în album"></div>
+
+        <div class="details" id="detailsPane" aria-label="Detalii fotografie">
+          <div class="details-empty" id="detailsEmpty">
+            <div class="empty-illu">🖼️</div>
+            <p class="muted">Selectează o fotografie ca să-i editezi numele și descrierea.</p>
+          </div>
+
+          <div class="details-card hidden" id="detailsCard">
+            <div class="preview-wrap">
+              <img id="detailImg" alt="Previzualizare fotografie" />
+            </div>
+
+            <div class="details-fields">
+              <label class="field">
+                <span>Nume</span>
+                <input id="photoName" type="text" maxlength="60" />
+              </label>
+
+              <label class="field">
+                <span>Descriere</span>
+                <textarea id="photoDesc" rows="4" maxlength="300"></textarea>
+              </label>
+
+              <div class="row">
+                <button id="btnSetCover" class="btn btn-primary" type="button">Setează copertă</button>
+                <button id="btnDeletePhoto" class="btn btn-danger" type="button">Șterge fotografia</button>
+              </div>
+
+              <div class="muted small" id="photoInfo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer muted">
+        <small>Album generator • rulează local (fără server). Datele se păstrează în browser (LocalStorage).</small>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Dialog simplu -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
